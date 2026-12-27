@@ -41,8 +41,12 @@ func GetAttributes(line string) string {
 			return ""
 		}
 		i += idx2 + 1
-		// not an escaped quote inside msg (\") but \\" is ok (see test)
-		if line[i-2] != '\\' || line[i-3] == '\\' {
+		// A quote is escaped only after an odd number of consecutive backslashes.
+		backslashes := 0
+		for j := i - 2; j >= 0 && line[j] == '\\'; j-- {
+			backslashes++
+		}
+		if backslashes%2 == 0 {
 			break
 		}
 	}
